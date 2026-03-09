@@ -1,0 +1,809 @@
+/* Variables */
+:root {
+    --bg-color: #030712;
+    /* Very dark blue/black */
+    --text-color: #f3f4f6;
+    /* Soft white */
+    --text-muted: #9ca3af;
+    --accent-color: #3b82f6;
+    /* Soft blue focus */
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --card-border: rgba(255, 255, 255, 0.05);
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body.light-mode {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --text-muted: #475569;
+    --accent-color: #2563eb;
+    --card-bg: rgba(0, 0, 0, 0.03);
+    --card-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Set for older browsers, overridden by Lenis */
+    scroll-behavior: smooth;
+}
+
+/* Lenis Smooth Scroll Recommended CSS */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+
+    /* Make text uncopyable/unselectable */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Animations */
+@keyframes animatedBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Scroll Reveal Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Grain Overlay */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Cursor Glow */
+.cursor-glow {
+    position: fixed;
+    top: -150px;
+    left: -150px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(3, 7, 18, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    transform: translate(0, 0);
+    transition: transform 0.15s ease-out;
+}
+
+@media (pointer: coarse),
+(max-width: 768px) {
+    .cursor-glow {
+        display: none !important;
+    }
+}
+
+
+/* Floating Quotes */
+.floating-quote {
+    position: fixed;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 3s ease-in-out;
+    max-width: 300px;
+    text-align: center;
+    background: rgba(3, 7, 18, 0.5);
+    padding: 10px 15px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.floating-quote.show {
+    opacity: 0.4;
+}
+
+/* Background Effect */
+.background-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: linear-gradient(-45deg, #020617, #0f172a, #070e1b, #000000);
+    background-size: 300% 300%;
+    animation: animatedBackground 20s ease infinite;
+    opacity: 0.85;
+}
+
+body.light-mode .background-effect {
+    background: linear-gradient(-45deg, #e2e8f0, #cbd5e1, #f1f5f9, #ffffff);
+    opacity: 1;
+}
+
+body.light-mode .main-title {
+    background: linear-gradient(180deg, #020617, #475569);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+p {
+    color: var(--text-muted);
+}
+
+/* Shared Sections */
+.section {
+    min-height: 100vh;
+    padding: 6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Landing Page */
+.hero {
+    text-align: center;
+    position: relative;
+}
+
+.main-title {
+    font-size: clamp(4rem, 15vw, 8rem);
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    background: linear-gradient(180deg, #ffffff, #6b7280);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    max-width: 500px;
+    margin: 0 auto 3rem auto;
+    font-style: italic;
+    font-family: var(--font-heading);
+    min-height: 3.6rem;
+    /* Keeps layout stable during typing */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2.2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    border: none;
+    outline: none;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.9);
+    color: #030712;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.btn-group {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+/* Story Section */
+.story-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.chapter {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.chapter-num {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+}
+
+.chapter h2 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.chapter p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* Ending Section */
+.ending {
+    min-height: 80vh;
+}
+
+.ending-message {
+    font-size: clamp(1.5rem, 5vw, 2.8rem);
+    line-height: 1.4;
+    margin-bottom: 3rem;
+}
+
+/* Random Thought */
+.random-thought {
+    min-height: 60vh;
+}
+
+.thought-container {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 4rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.thought-text {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+    line-height: 1.5;
+}
+
+.btn-text {
+    background: none;
+    color: var(--text-muted);
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 0.2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-text:hover {
+    color: var(--text-color);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Music Control Wrapper */
+.music-control-wrapper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+}
+
+.music-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(3, 7, 18, 0.6);
+    padding: 10px 18px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: bottom right;
+}
+
+.music-control.hidden {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+    pointer-events: none;
+}
+
+.music-show-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(3, 7, 18, 0.6);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+}
+
+.music-show-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+body.light-mode .music-control,
+body.light-mode .music-show-btn {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+body.light-mode .volume-slider {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+body.light-mode .volume-slider::-webkit-slider-thumb {
+    background: var(--text-color);
+}
+
+.music-control:hover {
+    background: rgba(3, 7, 18, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.music-text {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    opacity: 0.8;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    padding: 5px;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+    color: var(--accent-color);
+}
+
+/* Chat Simulation */
+.chat-section {
+    min-height: 80vh;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 3rem auto;
+}
+
+.chat-message {
+    padding: 12px 18px;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    max-width: 80%;
+    position: relative;
+    opacity: 0;
+}
+
+.chat-message.sent {
+    background: var(--accent-color);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.received {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-caption {
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-color);
+    opacity: 0;
+}
+
+/* Animated chat display logic using classes triggered by scroll */
+.reveal.active .chat-message,
+.reveal.active .chat-caption {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Poll Section */
+.poll-section {
+    min-height: 80vh;
+}
+
+.poll-container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.poll-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 2.5rem auto 1rem auto;
+}
+
+.poll-options .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+.poll-result {
+    font-size: 1.3rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-color);
+    margin-top: 2rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4rem;
+}
+
+body.light-mode .footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.visitor-counter {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+#visitor-count {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 600;
+    transition: color 0.5s ease, opacity 0.5s ease;
+}
+
+.online-indicator {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+#online-count {
+    font-weight: 500;
+    transition: opacity 0.5s ease;
+}
+
+body.light-mode #online-count {
+    color: var(--accent-color);
+}
+
+.online-subtext {
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+    .section {
+        padding: 5rem 1.2rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+    }
+
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Floating Words */
+.floating-word {
+    position: fixed;
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--text-color);
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 5s ease-in-out;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+}
+
+.floating-word.show {
+    opacity: 0.15;
+}
+
+/* Scroll Progress */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--text-color);
+    z-index: 10000;
+    transition: width 0.15s ease-out;
+}
+
+body.light-mode #scroll-progress {
+    background: var(--accent-color);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+    width: 45px;
+    height: 45px;
+    background: rgba(3, 7, 18, 0.6);
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.light-mode .theme-toggle {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Reaction Button */
+.reaction-container {
+    text-align: center;
+}
+
+.reaction-btn {
+    padding: 0.6rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.reaction-btn .divider {
+    color: var(--card-border);
+    margin: 0 4px;
+}
+
+.reaction-btn.clicked {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+body.light-mode .reaction-btn.clicked {
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #dc2626;
+}
+
+.reaction-btn.clicked .heart-icon {
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+}
+
+/* Final Message */
+.final-message {
+    min-height: 100vh;
+}
+
+.final-text {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.5;
+}
+
+/* Water Ripple Effect (Tears) */
+.ripple {
+    position: fixed;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 1.5s ease-out forwards;
+    background-color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 10000;
+}
+
+body.light-mode .ripple {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}

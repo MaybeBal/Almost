@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almost - A story of an almost relationship</title>
+    <!-- Auto-update Cache Busting (Force browser to refresh new updates) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Add SEO Meta Tags -->
+    <meta name="description"
+        content="A quiet, emotional place for those who experienced an almost relationship. Share your anonymous story and find relatable thoughts.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="btn-icon theme-toggle" aria-label="Toggle light/dark mode">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round" class="moon-icon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round" class="sun-icon" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    </button>
+
+    <!-- SFX -->
+    <audio id="sfx-click"
+        src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_b8c9103644.mp3?filename=click-124464.mp3"
+        preload="auto"></audio>
+    <audio id="sfx-chime"
+        src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=soft-notice-146623.mp3"
+        preload="auto"></audio>
+
+    <!-- Subtle Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Interactive Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Subtle Background Animation -->
+    <div class="background-effect" aria-hidden="true"></div>
+
+    <!-- Floating Random Quote Container -->
+    <div id="floating-quote" class="floating-quote"></div>
+
+    <!-- Floating Random Words -->
+    <div id="floating-word" class="floating-word"></div>
+
+    <!-- Music Player -->
+    <div class="music-control-wrapper" id="music-wrapper">
+        <div class="music-control" id="music-control">
+            <span class="music-text">Play music for the full experience.</span>
+            <button id="music-btn" class="btn-icon" aria-label="Toggle music">
+                <svg id="music-icon-play" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                    stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg id="music-icon-pause" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                    stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.2"
+                aria-label="Volume">
+            <button id="music-hide-btn" class="btn-icon" aria-label="Hide music" style="margin-left: 5px;">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <button id="music-show-btn" class="btn-icon music-show-btn" aria-label="Show music player"
+            style="display: none;">
+            🎵
+        </button>
+        <audio id="bg-music" loop autoplay>
+            <source src="Piano.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- 1. Landing Page -->
+    <header class="section hero" id="home">
+        <div class="hero-content fade-in-up">
+            <h1 class="main-title">Almost.</h1>
+            <p class="subtitle" id="subtitle-type"
+                data-text="We were never together, but somehow it still feels like a breakup."></p>
+            <button class="btn btn-outline" id="start-btn">Start the story</button>
+            <p id="scroll-instruction"
+                style="display: none; margin-top: 15px; font-size: 0.85rem; color: var(--text-muted); opacity: 0; transition: opacity 1s ease;">
+                Scroll down to read.</p>
+        </div>
+    </header>
+
+    <!-- 2. Story Scroll Section -->
+    <main id="story" class="story-section">
+        <article class="chapter reveal">
+            <span class="chapter-num">Chapter 1</span>
+            <h2>We met</h2>
+            <p>It started with random conversations.</p>
+        </article>
+
+        <article class="chapter reveal">
+            <span class="chapter-num">Chapter 2</span>
+            <h2>We talked everyday</h2>
+            <p>Your messages slowly became part of my daily routine.</p>
+        </article>
+
+        <article class="chapter reveal">
+            <span class="chapter-num">Chapter 3</span>
+            <h2>People thought we were dating</h2>
+            <p>But we never said it out loud.</p>
+        </article>
+
+        <article class="chapter reveal">
+            <span class="chapter-num">Chapter 4</span>
+            <h2>Something changed</h2>
+            <p>Replies became slower.</p>
+        </article>
+
+        <article class="chapter reveal chat-section" id="chat-chapter">
+            <div class="chat-container" id="chat-container">
+                <div class="chat-message sent">hey are you awake?</div>
+                <div class="chat-message received" style="animation-delay: 1.5s;">yeah</div>
+                <div class="chat-message sent" style="animation-delay: 3s;">what are you doing?</div>
+                <div class="chat-message received" style="animation-delay: 4.5s;">nothing</div>
+            </div>
+            <p class="chat-caption" id="chat-caption" style="animation-delay: 6s;">And that was the last normal
+                conversation.</p>
+            <div style="margin-top: 2rem; text-align: center;">
+                <button class="btn btn-text thought-refresh" id="random-chat-btn"
+                    style="animation-delay: 7s; animation-fill-mode: both; animation-name: fadeInUp; animation-duration: 1.5s;">
+                    <span>Read another text</span>
+                </button>
+            </div>
+        </article>
+
+        <article class="chapter reveal">
+            <span class="chapter-num">Chapter 5</span>
+            <h2>Silence</h2>
+            <p>And one day, we just stopped talking.</p>
+            <div class="reaction-container" style="margin-top: 3rem;">
+                <button class="btn btn-outline reaction-btn" id="relate-btn">
+                    <span class="heart-icon">❤️</span> I relate
+                    <span class="divider">|</span>
+                    <span id="relate-count">0</span>
+                </button>
+            </div>
+        </article>
+    </main>
+
+    <!-- 3. Poll Section -->
+    <section class="section poll-section reveal" id="poll">
+        <div class="poll-container">
+            <h2>How long did your almost relationship last?</h2>
+            <div class="poll-options" id="poll-options">
+                <button class="btn btn-outline poll-btn">A few days</button>
+                <button class="btn btn-outline poll-btn">A few weeks</button>
+                <button class="btn btn-outline poll-btn">A few months</button>
+                <button class="btn btn-outline poll-btn">More than a year</button>
+            </div>
+            <p id="poll-result" class="poll-result" style="display: none; opacity: 0; transition: opacity 1s ease;">
+                Sometimes almost relationships last longer than real ones.</p>
+        </div>
+    </section>
+
+    <!-- 4. Late Night Thought Generator -->
+    <section class="section random-thought reveal">
+        <div class="thought-container">
+            <p id="thought-display" class="thought-text">"Do they ever think about you too?"</p>
+            <button class="btn btn-text thought-refresh" id="random-thought-btn">
+                <span>Late night thought</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. Final Ending Section -->
+    <section class="section ending reveal text-center" id="ending">
+        <h2 class="ending-message">Some relationships never start.<br>But they still leave an ending.</h2>
+        <div class="btn-group">
+            <button class="btn btn-primary" id="restart-btn">Start the story again</button>
+        </div>
+    </section>
+    <!-- 6. Final Emotional Message -->
+    <section class="section final-message reveal text-center" id="final-message">
+        <h2 class="final-text">Some people were never meant to stay.<br>They were only meant to happen.</h2>
+    </section>
+
+    <footer class="footer">
+        <p>A quiet place for almosts.</p>
+        <div class="online-indicator">
+            <p><span id="online-count">1</span> people are reading this right now.</p>
+            <p class="online-subtext">Maybe someone out there feels the same.</p>
+        </div>
+        <p class="visitor-counter"><span id="visitor-count">1</span> people have visited this story.</p>
+    </footer>
+
+    <!-- Lenis Smooth Scroll Library (For 120fps silky smooth scrolling) -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
